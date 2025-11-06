@@ -50,3 +50,5 @@ pip install pirogue==1.4.1
 ```
 
 Then you should be ready to make the upgrade through QGEP datamodel tool.
+
+<img width="502" height="568" alt="image" src="https://github.com/user-attachments/assets/a84fea32-1a2e-4ea2-81bd-ab6c3a6eb647" />
