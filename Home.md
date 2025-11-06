@@ -13,7 +13,7 @@ These scripts aims to help to get practical into the migration from QGEP to TEKS
 
 The migration approach is as following :
 
- * Create a copy of your production database
+ * [Create a copy of your production database](https://github.com/teksi/Home/wiki/upgrading_qgep)
  * Drop all views and custom extensions locking primary tables (qgep_od)
  * Upgrade QGEP to latest available version for datamodel and plugin
 
