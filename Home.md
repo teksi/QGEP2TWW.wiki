@@ -12,12 +12,12 @@ These scripts aims to help to get practical into the migration from QGEP to TEKS
 > before trying to migrate and install TWW
 
 The migration approach is as following :
- * [Upgrading QGEP](https://github.com/teksi/Home/wiki/Upgrading-QGEP)
+ * [Upgrading QGEP](https://github.com/teksi/QGEP2TWW/wiki/Upgrading-QGEP)
    * Create a copy of your production database
    * Drop all views and custom extensions locking primary tables (qgep_od)
    * Upgrade QGEP to latest available version for datamodel and plugin
 
- * [Make QGEP Conform VSA 2015 and export ready](https://github.com/teksi/Home/wiki/Making-QGEP-Export-Ready]
+ * [Make QGEP Conform VSA 2015 and export ready](https://github.com/teksi/QGEP2TWW/wiki/Making-QGEP-Export-Ready)
    * If necessary, drop symbology triggers to avoid high computation time when dealing with mass edits
    * Create QGEP VSA DSS 2015 Export
 
@@ -25,7 +25,7 @@ The migration approach is as following :
 
  * Using the VSA converter tool
 
- Starting with TWW
+ [Starting with TWW]()
 
  * Initialize TWW into latest available version
  * Import organisation data into TWW
