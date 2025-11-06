@@ -18,4 +18,14 @@ TEMPLATE qgep;
 ```
 
 ## Drop all views and custom extensions locking primary tables (qgep_od)
+
+> [!WARNING]
+> Make sure you switch to the copy of your actual database before running SQL commands
+
+```sql
+DROP SCHEMA IF EXISTS qgep_sigip CASCADE;
+DROP SCHEMA IF EXISTS qgep_swmm CASCADE;
+```
+
 ## Upgrade QGEP to latest available version for datamodel and plugin
+
