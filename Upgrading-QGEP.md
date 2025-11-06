@@ -45,6 +45,8 @@ A QGIS restart is needed
 Or you can do it manually 
 
 ```shell
-pip install pum-0.10.0
-pip install pirogue-1.4.1
+pip install pum==0.10.0
+pip install pirogue==1.4.1
 ```
+
+Then you should be ready to make the upgrade through QGEP datamodel tool.
