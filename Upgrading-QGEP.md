@@ -1,1 +1,13 @@
 # Upgrading QGEP
+
+> [!NOTE]  
+> As QGEP uses pum <= 0.1.10, pirogue 1.4.1 and psycopg2 and 
+> TWW uses pum >= 1.1.14, pirogue 3.0.0, psycopg (3.x)
+> It can be smart to concentrate the efforts on upgrading all QGEP databases
+> before trying to migrate and install TWW
+
+QGIS side, a specific profile can be set for QGEP and one for TWW. Installing specific python libraries will still be mandatory. 
+
+<img width="520" height="167" alt="image" src="https://github.com/user-attachments/assets/81fa6165-961c-422f-a9d4-1047da96a1fa" />
+
+
