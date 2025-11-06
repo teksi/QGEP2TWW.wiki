@@ -21,19 +21,16 @@ The migration approach is as following :
    * If necessary, drop symbology triggers to avoid high computation time when dealing with mass edits
    * Create QGEP VSA DSS 2015 Export
 
- Conversion of the dataset from 2015->2020.1
+ * [Conversion of the dataset from 2015->2020.1](https://github.com/teksi/QGEP2TWW/wiki/Converting-2015-2020)
+   * Using the VSA converter tool
 
- * Using the VSA converter tool
+ * [Starting with TWW](https://github.com/teksi/QGEP2TWW/wiki/Starting-With-TWW)
+   * Initialize TWW into latest available version
+   * Import organisation data into TWW
+   * Import network data into TWW
 
- [Starting with TWW]()
-
- * Initialize TWW into latest available version
- * Import organisation data into TWW
- * Import network data into TWW
-
- Migrate Adaptations / additional data
-
- * Upgrade 3D geometries
- * Add additional custom fields and migrate these
- * Create custom export views and schemas
+ * [Migrate Adaptations / additional data](https://github.com/teksi/QGEP2TWW/wiki/Dealing-with-customizations)
+   * Upgrade 3D geometries (not custom)
+   * Add additional custom fields and migrate these
+   * Create custom export views and schemas
 
