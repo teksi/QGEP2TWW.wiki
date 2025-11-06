@@ -10,4 +10,12 @@ QGIS side, a specific profile can be set for QGEP and one for TWW. Installing sp
 
 <img width="520" height="167" alt="image" src="https://github.com/user-attachments/assets/81fa6165-961c-422f-a9d4-1047da96a1fa" />
 
+## Create a copy of your production database
 
+```sql
+CREATE DATABASE qgep_pully_migration
+TEMPLATE qgep;
+```
+
+## Drop all views and custom extensions locking primary tables (qgep_od)
+## Upgrade QGEP to latest available version for datamodel and plugin
