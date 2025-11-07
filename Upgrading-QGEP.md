@@ -35,7 +35,9 @@ It can be done using duplicate
 
 In a new QGIS profile
 
-install `QGEP` plugin. ev. `PG service parser`
+install `QGEP` plugin. ev. `PG service parser` and QGIS Model Baker
+
+In QGEP settings activate `admin mode`.
 
 In the osgeo4w shell / if you tried TMMT and TWW before
 
