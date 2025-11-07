@@ -29,6 +29,14 @@ DROP SCHEMA IF EXISTS qgep_swmm CASCADE;
 
 ## Upgrade QGEP to latest available version for datamodel and plugin
 
+Edit the pg_service.conf to make the newly created database available.
+
+It can be done using duplicate 
+
+In a new QGIS profile
+
+install `QGEP` plugin. ev. `PG service parser`
+
 In the osgeo4w shell / if you tried TMMT and TWW before
 
 ```shell
