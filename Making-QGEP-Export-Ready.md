@@ -66,3 +66,21 @@ SELECT ws.obj_id
             AND wt.obj_id IS NULL 
             AND ch.obj_id IS NULL ;
 ```
+
+## Handle unique identifiers
+
+
+```sql
+-- Add new column to store original geometries
+ALTER TABLE qgep_od.wastewater_structure 
+ADD COLUMN pully_identifier varchar(60);
+
+-- Copy old geometries to new column
+UPDATE qgep_od.wastewater_structure 
+SET pully_identifier = identifier
+WHERE identifier IS NOT NULL;
+
+-- Set to identifier to obj_id to avoid issues during migration
+UPDATE qgep_od.wastewater_structure 
+SET identifier = obj_id;
+```
