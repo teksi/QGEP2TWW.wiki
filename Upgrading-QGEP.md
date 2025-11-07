@@ -46,6 +46,8 @@ pip uninstall pirogue
 pip uninstall pum
 ```
 
+
+
 Then you can start QGIS and the datamodel tool from the QGEP plugin and install dependencies
 
 <img width="502" height="611" alt="image" src="https://github.com/user-attachments/assets/669f80db-1457-455b-870b-5a8ecd9b7a1c" />
@@ -55,6 +57,7 @@ A QGIS restart is needed
 Or you can do it manually 
 
 ```shell
+pip install SQLalchemy
 pip install pum==0.10.0
 pip install pirogue==1.4.1
 ```
