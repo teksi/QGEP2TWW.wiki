@@ -2,3 +2,34 @@
 
 This is the hardest / most complex step! Courage!
 
+> [!Note]
+> If necessary, drop symbology triggers to avoid high computation time when dealing with mass edits
+
+```sql
+SELECT qgep_sys.drop_symbology_triggers() ;
+```
+
+## Filling organization subclasses
+
+```sql
+-- Insert Municipalities
+INSERT INTO qgep_od.municipality (obj_id)
+VALUES 
+( '1' ),
+( '5' ),
+( '6' ),
+( '7' );
+
+-- Insert Private / unknown
+INSERT INTO qgep_od.private (obj_id)
+VALUES
+( '2' ),
+( '3' ),
+( '4' );
+
+-- Insert wastewater associations
+/*INSERT INTO qgep_od.waste_water_association (obj_id)
+VALUES
+( 'ch13p7mzOG000015' );*/
+```
+
