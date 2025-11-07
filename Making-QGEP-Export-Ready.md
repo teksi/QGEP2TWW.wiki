@@ -86,3 +86,9 @@ SET identifier = obj_id;
 ```
 
 For 
+
+`wastewater_structure`
+`wastewater_networkelement`
+`structure_part`
+`maintenance_event`
+`file`
