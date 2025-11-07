@@ -58,6 +58,7 @@ Or you can do it manually
 
 ```shell
 pip install SQLalchemy
+pip install geoalchemy2
 pip install pum==0.10.0
 pip install pirogue==1.4.1
 ```
