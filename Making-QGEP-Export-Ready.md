@@ -41,4 +41,7 @@ VALUES
 > ERROR: number of subclass elements of wastewater_structure NOT CORRECT in schema qgep_od: 
 Add missing obj_id in wastewater_structure subclasses so that number of subclass elements match wastewater_structure elements. 
 See qgep logs tab for details.
+>
+> Sucess: OK: Integrity checks organisation
+
 
