@@ -11,7 +11,7 @@ SELECT qgep_sys.drop_symbology_triggers() ;
 
 ## Filling organization subclasses
 
-For each item in qgep_od.organisation, there should be the same obj_id in either Municipality, Private or Wastewater_association
+For each item in qgep_od.organisation, there should be the same `obj_id` in either `Municipality`, `Private `or `Wastewater_association`
 
 ```sql
 -- Insert Municipalities
