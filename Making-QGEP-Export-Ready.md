@@ -84,3 +84,5 @@ WHERE identifier IS NOT NULL;
 UPDATE qgep_od.wastewater_structure 
 SET identifier = obj_id;
 ```
+
+For 
