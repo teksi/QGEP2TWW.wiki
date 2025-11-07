@@ -35,7 +35,7 @@ It can be done using duplicate
 
 In a new QGIS profile
 
-install `QGEP` plugin. ev. `PG service parser` and QGIS Model Baker
+install `QGEP` plugin. ev. `PG service parser` and `QGIS Model Baker`
 
 In QGEP settings activate `admin mode`.
 
