@@ -1,5 +1,4 @@
-# Converting 2015 2020
-
+# Converting VSA DSS file from 2015 to 2020.1
 
 > [!IMPORTANT]  
 > When pushing your exported `qgep_export.xtf` file for conversion, make sure you use the right postfix :
