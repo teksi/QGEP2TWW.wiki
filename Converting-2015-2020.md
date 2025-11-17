@@ -1,6 +1,14 @@
 # Converting 2015 2020
 
 
+> [!IMPORTANT]  
+> When pushing your exported `qgep_export.xtf` file for conversion, make sure you use the right postfix
+> e.g. `qgep_export_convert2020_1.xtf` where `_convert2020_1.xtf` means that you will do a conversion.
+> Otherwise a simple check will be performed
+
+
+
+
 TODO : Include slide content from Atelier National Chaux-de-fonds
 
 TODO : Document XTF log checker
