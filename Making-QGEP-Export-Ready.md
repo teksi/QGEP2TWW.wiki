@@ -99,6 +99,22 @@ set fk_dataowner= 'XXXXXXXXXX'
 where fk_dataowneris null;
 ```
 
+## Check and fill missing `fk_provider`
+
+```
+select obj_id, fk_provider
+from qgep_od.wastewater_structure 
+where fk_provider is null;
+```
+
+Fill missing `fk_provider`
+
+```
+update qgep_od.wastewater_structure 
+set fk_provider= 'XXXXXXXXXX'
+where fk_provider is null;
+```
+
 ## Handle unique identifiers
 
 
