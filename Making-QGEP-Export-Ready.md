@@ -97,6 +97,7 @@ Fill missing `fk_dataowner`
 update qgep_od.wastewater_structure 
 set fk_dataowner= 'XXXXXXXXXX'
 where fk_dataowneris null;
+```
 
 ## Handle unique identifiers
 
