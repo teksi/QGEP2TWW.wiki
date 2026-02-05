@@ -66,6 +66,7 @@ SELECT ws.obj_id
             AND wt.obj_id IS NULL 
             AND ch.obj_id IS NULL ;
 ```
+
 ## Check and fill missing `fk_owner`
 
 ```
@@ -75,6 +76,7 @@ where fk_owner is null;
 ```
 
 Fill missing `fk_owner`
+
 ```
 update qgep_od.wastewater_structure 
 set fk_owner = 'XXXXXXXXXX'
@@ -90,6 +92,7 @@ where fk_owner is null;
 ```
 
 Fill missing `fk_dataowner`
+
 ```
 update qgep_od.wastewater_structure 
 set fk_dataowner= 'XXXXXXXXXX'
