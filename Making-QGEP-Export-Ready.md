@@ -44,7 +44,7 @@ See qgep logs tab for details.
 >
 > Sucess: OK: Integrity checks organisation
 
-# Check for unrelated WS
+## Check for unrelated WS
 
 ```sql
 SELECT ws.obj_id
@@ -66,16 +66,44 @@ SELECT ws.obj_id
             AND wt.obj_id IS NULL 
             AND ch.obj_id IS NULL ;
 ```
+## Check and fill missing `fk_owner`
+
+```
+select obj_id, fk_owner 
+from qgep_od.wastewater_structure 
+where fk_owner is null;
+```
+
+Fill missing `fk_owner`
+```
+update qgep_od.wastewater_structure 
+set fk_owner = 'XXXXXXXXXX'
+where fk_owner is null;
+```
+
+## Check and fill missing `fk_dataowner`
+
+```
+select obj_id, fk_dataowner
+from qgep_od.wastewater_structure 
+where fk_owner is null;
+```
+
+Fill missing `fk_dataowner`
+```
+update qgep_od.wastewater_structure 
+set fk_dataowner= 'XXXXXXXXXX'
+where fk_dataowneris null;
 
 ## Handle unique identifiers
 
 
 ```sql
--- Add new column to store original geometries
+-- Add new column to store original identifiers
 ALTER TABLE qgep_od.wastewater_structure 
 ADD COLUMN pully_identifier varchar(60);
 
--- Copy old geometries to new column
+-- Copy old identifiers to new column
 UPDATE qgep_od.wastewater_structure 
 SET pully_identifier = identifier
 WHERE identifier IS NOT NULL;
