@@ -82,25 +82,9 @@ BEGIN
              schema1, r.table_a,
              schema2, r.table_b
         );
-
-        -- objets présents dans schema2 mais absents dans schema1
-        --RETURN QUERY EXECUTE format(
-        --    'SELECT %L, %L, value_fr
-        --     FROM %I.%I
-        --     EXCEPT
-       --      SELECT %L, %L, value_fr
-       --      FROM %I.%I',
-        --     schema2, r.table_b,
-        --     schema2, r.table_b,
-        --     schema2, r.table_b,
-        --     schema1, r.table_a
-        --);
-
     END LOOP;
 END;
 $$;
-
-select diff_entities_between_schemas('qgep_vl', 'tww_vl')
 
 select diff_entities_between_schemas('qgep_vl', 'tww_vl')
 ```
