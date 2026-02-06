@@ -34,7 +34,7 @@ In order to migrate you customisation you must:
 
 ### Detect the modified values lists
 ```
-drop function diff_entities_between_schemas;
+drop function if exists diff_entities_between_schemas;
 CREATE OR REPLACE FUNCTION diff_entities_between_schemas(
     schema1 text,
     schema2 text
@@ -51,7 +51,7 @@ BEGIN
             t2.table_name AS table_b
         FROM information_schema.tables t1
         JOIN information_schema.tables t2
-          ON similarity(t1.table_name, t2.table_name) > 0.7
+          ON t1.table_name = t2.table_name
         WHERE t1.table_schema = schema1
           AND t2.table_schema = schema2
           AND EXISTS (
@@ -99,6 +99,8 @@ BEGIN
     END LOOP;
 END;
 $$;
+
+select diff_entities_between_schemas('qgep_vl', 'tww_vl')
 
 select diff_entities_between_schemas('qgep_vl', 'tww_vl')
 ```
