@@ -19,10 +19,21 @@ Search `teksi` in the QGIS plugin manager
 
 * Create a new database or duplicate an existing one
 ### Install TWW
+<img width="824" height="538" alt="image" src="https://github.com/user-attachments/assets/f59200b1-7e98-4dad-ab81-0ab05bf40c69" />
+
 ### Install Project
+
+<img width="554" height="143" alt="image" src="https://github.com/user-attachments/assets/09dc1844-12a6-43a8-bd0e-e63b614421f5" />
+
 ### Install plugin
 Copy to directory
 Then from QGIS plugin manager, install from Zip
+<img width="633" height="482" alt="image" src="https://github.com/user-attachments/assets/a8947ab8-3a28-453a-91ec-61d5d341e305" />
+
+Note: 
+the name oqtopus.zip is maybe confusing, an issue has been raised here :
+https://github.com/opengisch/oqtopus/issues/126
+
 In the admin of the plugin, check admin mode
 
 When ready, open the QGIS wasterwater.qgs project and you should be ready to import data and start editing
