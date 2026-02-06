@@ -2,9 +2,65 @@
 
 ## Migrate identifier
 
-Must be applied to all table with an identifier
+Generate queries (Work In Progress)
+
 ```
-update tww.wastewater_structure as tww set tww.identifier=qgep.identifier from qgep.wastewater_structure where tww.identifier = qgep.identifier
+SELECT string_agg(sql, E'\n\n')
+FROM (
+SELECT format($sql$
+
+-- %I
+update tww.%I as tww 
+set tww.identifier=qgep.identifier 
+from qgep.%I as qgep
+where tww.identifier = qgep.identifier;
+
+$sql$,
+table_name,
+table_name,
+table_name,
+table_name) as sql
+FROM information_schema.tables
+WHERE table_schema = 'tww_od'
+  AND table_name IN (
+      'file',
+      'data_media',
+      'maintenance_event',
+      'organisation',
+      'wastewater_structure',
+      'wastewater_networkelement',
+      'structure_part',
+      'reach_point',
+      'pipe_profile',
+      'catchment_area',
+      'connection_object',
+      'control_center',
+      'hazard_source',
+      'hydr_geometry',
+      'hydraulic_char_data',
+      'measurement_result',
+      'measurement_series',
+      'measuring_device',
+      'measuring_point',
+      'mechanical_pretreatment',
+      'overflow',
+      'overflow_char',
+      'retention_body',
+      'river_bank',
+      'river_bed',
+      'sector_water_body',
+      'substance',
+      'surface_runoff_parameters',
+      'surface_water_bodies',
+      'throttle_shut_off_unit',
+      'waste_water_treatment',
+      'water_catchment',
+      'water_control_structure',
+      'water_course_segment',
+      'wwtp_energy_use',
+      'zone'
+  )
+ORDER BY table_name) s;
 
 ```
 
