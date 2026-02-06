@@ -67,7 +67,13 @@ SELECT ws.obj_id
             AND ch.obj_id IS NULL ;
 ```
 
-## Check and fill missing `fk_owner`
+## Check and fill missing foreign keys
+
+When you create an interlis export from QGIS, messages are loggued in QGIS. They count the number of entities missing `fk_owner`, `fk_dataowner`, `fk_provider`.
+
+See an example of sql script to generate the queries for each table below.
+
+### Check and fill missing foreign keys`fk_owner`
 
 ```
 select obj_id, fk_owner 
@@ -83,7 +89,7 @@ set fk_owner = 'XXXXXXXXXX'
 where fk_owner is null;
 ```
 
-## Check and fill missing `fk_dataowner`
+### Check and fill missing `fk_dataowner`
 
 ```
 select obj_id, fk_dataowner
@@ -99,7 +105,7 @@ set fk_dataowner= 'XXXXXXXXXX'
 where fk_dataowneris null;
 ```
 
-G## Check and fill missing `fk_provider`
+### Check and fill missing `fk_provider`
 
 ```
 select obj_id, fk_provider
@@ -115,11 +121,35 @@ set fk_provider= 'XXXXXXXXXX'
 where fk_provider is null;
 ```
 
-## Generate queries for the list of table concerned
-
-Generic query
 
 
+## Handle unique identifiers
+
+
+```sql
+-- Add new column to store original identifiers
+ALTER TABLE qgep_od.wastewater_structure 
+ADD COLUMN pully_identifier varchar(60);
+
+-- Copy old identifiers to new column
+UPDATE qgep_od.wastewater_structure 
+SET pully_identifier = identifier
+WHERE identifier IS NOT NULL;
+
+-- Set to identifier to obj_id to avoid issues during migration
+UPDATE qgep_od.wastewater_structure 
+SET identifier = obj_id;
+```
+
+For 
+
+`wastewater_structure`
+`wastewater_networkelement`
+`structure_part`
+`maintenance_event`
+`file`
+
+## Generate queries for identifier processing and missing foreign key for the list of table concerned
 
 ```
 SELECT string_agg(sql, E'\n\n')
@@ -185,31 +215,4 @@ WHERE table_schema = 'qgep_od'
 ORDER BY table_name) s;
 
 ```
-
-## Handle unique identifiers
-
-
-```sql
--- Add new column to store original identifiers
-ALTER TABLE qgep_od.wastewater_structure 
-ADD COLUMN pully_identifier varchar(60);
-
--- Copy old identifiers to new column
-UPDATE qgep_od.wastewater_structure 
-SET pully_identifier = identifier
-WHERE identifier IS NOT NULL;
-
--- Set to identifier to obj_id to avoid issues during migration
-UPDATE qgep_od.wastewater_structure 
-SET identifier = obj_id;
-```
-
-For 
-
-`wastewater_structure`
-`wastewater_networkelement`
-`structure_part`
-`maintenance_event`
-`file`
-
 TODO : Add other steps as well.
