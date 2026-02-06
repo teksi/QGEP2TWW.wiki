@@ -6,3 +6,5 @@
 ## Import of data
 
 ## Bugfixing and error handling
+
+<img width="1048" height="43" alt="image" src="https://github.com/user-attachments/assets/5b230140-732b-4fb2-8ee6-d1a89e5c67e2" />
