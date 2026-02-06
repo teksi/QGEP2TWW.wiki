@@ -33,6 +33,9 @@ In order to migrate you customisation you must:
 * Update their values in tww
 
 ### Detect the modified values lists
+
+/!\ There are many false positive, value which have changed their names between QGEP and TWW. 
+
 ```
 drop function if exists diff_entities_between_schemas;
 CREATE OR REPLACE FUNCTION diff_entities_between_schemas(
