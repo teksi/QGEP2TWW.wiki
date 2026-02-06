@@ -116,7 +116,7 @@ ALTER TABLE IF EXISTS qgep_od.catchment_area DROP CONSTRAINT rel_od_catchment_ar
 ALTER TABLE IF EXISTS qgep_od.catchment_area DROP CONSTRAINT rel_od_catchment_area_fk_dataprovider;
 ALTER TABLE IF EXISTS qgep_od.surface_runoff_parameters DROP CONSTRAINT rel_od_surface_runoff_parameters_fk_dataowner;
 ALTER TABLE IF EXISTS qgep_od.surface_runoff_parameters DROP CONSTRAINT rel_od_surface_runoff_parameters_fk_dataprovider;
---ALTER TABLE IF EXISTS qgep_od.measuring_point DROP CONSTRAINT rel_od_measuring_point_fk_dataowner;
+ALTER TABLE IF EXISTS qgep_od.measuring_point DROP CONSTRAINT rel_od_measuring_point_fk_dataowner;
 ALTER TABLE IF EXISTS qgep_od.measuring_point DROP CONSTRAINT rel_od_measuring_point_fk_dataprovider;
 ALTER TABLE IF EXISTS qgep_od.measuring_device DROP CONSTRAINT rel_od_measuring_device_fk_dataowner;
 ALTER TABLE IF EXISTS qgep_od.measuring_device DROP CONSTRAINT rel_od_measuring_device_fk_dataprovider;
