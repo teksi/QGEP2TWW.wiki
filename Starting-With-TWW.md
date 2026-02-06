@@ -14,6 +14,9 @@
 <img width="458" height="316" alt="image" src="https://github.com/user-attachments/assets/5f6ee618-c075-447e-8e25-7d57af9befaa" />
 <img width="461" height="316" alt="image" src="https://github.com/user-attachments/assets/292e4adf-b968-4dd0-9a5f-42813c9f259e" />
 
+### JAVA
+https://javadl.oracle.com/webapps/download/AutoDL?BundleId=245058_d3c52aa6bfa54d3ca74e617f18309292
+
 
 ## Search for TMMT plugin 
 Search `teksi` in the QGIS plugin manager
