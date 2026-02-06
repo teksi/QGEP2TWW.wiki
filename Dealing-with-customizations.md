@@ -32,7 +32,76 @@ In order to migrate you customisation you must:
 * Detect the entities with customized values
 * Update their values in tww
 
+### Detect the modified values lists
+```
+drop function diff_entities_between_schemas;
+CREATE OR REPLACE FUNCTION diff_entities_between_schemas(
+    schema1 text,
+    schema2 text
+)
+RETURNS TABLE(schema text, table_name text, identifier varchar(100))
+LANGUAGE plpgsql AS
+$$
+DECLARE
+    r record;
+BEGIN
+    FOR r IN
+        SELECT
+            t1.table_name AS table_a,
+            t2.table_name AS table_b
+        FROM information_schema.tables t1
+        JOIN information_schema.tables t2
+          ON similarity(t1.table_name, t2.table_name) > 0.7
+        WHERE t1.table_schema = schema1
+          AND t2.table_schema = schema2
+          AND EXISTS (
+              SELECT 1
+              FROM information_schema.columns c
+              WHERE c.table_schema = schema1
+                AND c.table_name = t1.table_name
+                AND c.column_name = 'value_fr'
+          )
+          AND EXISTS (
+              SELECT 1
+              FROM information_schema.columns c
+              WHERE c.table_schema = schema2
+                AND c.table_name = t2.table_name
+                AND c.column_name = 'value_fr'
+          )
+    LOOP
 
+        -- objets présents dans schema1 mais absents dans schema2
+        RETURN QUERY EXECUTE format(
+            'SELECT %L, %L, value_fr
+             FROM %I.%I
+             EXCEPT
+             SELECT %L, %L, value_fr
+             FROM %I.%I',
+             schema1, r.table_a,
+             schema1, r.table_a,
+             schema1, r.table_a,
+             schema2, r.table_b
+        );
+
+        -- objets présents dans schema2 mais absents dans schema1
+        --RETURN QUERY EXECUTE format(
+        --    'SELECT %L, %L, value_fr
+        --     FROM %I.%I
+        --     EXCEPT
+       --      SELECT %L, %L, value_fr
+       --      FROM %I.%I',
+        --     schema2, r.table_b,
+        --     schema2, r.table_b,
+        --     schema2, r.table_b,
+        --     schema1, r.table_a
+        --);
+
+    END LOOP;
+END;
+$$;
+
+select diff_entities_between_schemas('qgep_vl', 'tww_vl')
+```
 
 ## Migrate identifiers
 
