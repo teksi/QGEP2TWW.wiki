@@ -49,6 +49,9 @@ To fix it, launch
 in the osgeo4w shell
 
 In the admin of the plugin, check admin mode
+<img width="1119" height="400" alt="Capture d&#39;écran 2026-02-06 103231" src="https://github.com/user-attachments/assets/6a37d644-d8f3-4b49-bfc1-25d3e38d072a" />
+
+<img width="1225" height="850" alt="Capture d&#39;écran 2026-02-06 103248" src="https://github.com/user-attachments/assets/fae13560-a2c4-4f38-812f-7b4861f307cc" />
 
 
 When ready, open the QGIS wasterwater.qgs project and you should be ready to import data and start editing
