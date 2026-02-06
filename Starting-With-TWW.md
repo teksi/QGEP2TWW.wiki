@@ -53,6 +53,9 @@ In the admin of the plugin, check admin mode
 
 <img width="1225" height="850" alt="Capture d&#39;écran 2026-02-06 103248" src="https://github.com/user-attachments/assets/fae13560-a2c4-4f38-812f-7b4861f307cc" />
 
+Until you open a TWW project, the plugin toolbar will be inactive
+
+<img width="280" height="130" alt="image" src="https://github.com/user-attachments/assets/e1645e61-ef64-479d-a763-1a72f0338bf2" />
 
 When ready, open the QGIS wasterwater.qgs project and you should be ready to import data and start editing
 
