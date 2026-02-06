@@ -40,6 +40,10 @@ wastewater plugin requires networkx as qgep did, if it is not installed, the err
 
 <img width="677" height="548" alt="image" src="https://github.com/user-attachments/assets/d21443b6-c7dd-4381-894c-99ec85621286" />
 
+To fix it, launch 
+`pip install --upgrade networkx`
+in the osgeo4w shell
+
 In the admin of the plugin, check admin mode
 
 
