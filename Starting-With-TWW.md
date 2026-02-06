@@ -3,6 +3,10 @@
 ## Follow the backend installation steps
 
 ### QGIS via osgeo4w
+
+## upgrade Python pacakges
+
+
 ### PostgreSQL : https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
 <img width="415" height="325" alt="image" src="https://github.com/user-attachments/assets/881d683c-ecee-4012-9046-ef7a68daef88" />
 
