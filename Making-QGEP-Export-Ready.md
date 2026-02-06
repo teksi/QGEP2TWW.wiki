@@ -240,6 +240,13 @@ ALTER TABLE qgep_od.file ADD CONSTRAINT rel_od_file_fk_dataowner FOREIGN KEY (fk
 ALTER TABLE qgep_od.file ADD CONSTRAINT rel_od_file_fk_dataprovider FOREIGN KEY (fk_provider) REFERENCES qgep_od.organisation(obj_id) ON UPDATE CASCADE ON DELETE set null;
 ```
 
+This was really practical on my side to create valid TID for INTERLIS export 👍 
+
+```sql
+UPDATE  qgep_od.organisation CASCADE
+SET obj_id = 'ch176dc9OG000007'
+WHERE obj_id = '7'
+```
 
 > [!WARNING]
 > If this is not set correctly following message will appear at export:
