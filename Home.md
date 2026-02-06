@@ -29,6 +29,12 @@ The migration approach is as following :
    * Import organisation data into TWW
    * Import network data into TWW
 
+ * [Importing your data](https://github.com/teksi/QGEP2TWW/wiki/Importing-your-data)
+   * Import organizations
+   * Import data
+   * Check for errors
+   * Fixing data
+
  * [Migrate Adaptations / additional data](https://github.com/teksi/QGEP2TWW/wiki/Dealing-with-customizations)
    * Upgrade 3D geometries (not custom)
    * Add additional custom fields and migrate these
