@@ -5,7 +5,7 @@
 
 ## Detect and migrate custom columns
 
-Detect custom columns (if they are named `usr_` and generate a migration queries (create and fill custom columns) (**Work in progress**).
+Detects custom columns (if they are named `usr_` and generates migration queries (create and fill custom columns) (**Work in progress**).
 
 Alternatively, PUM library can be used to list the customisation of QGEP database.
 
