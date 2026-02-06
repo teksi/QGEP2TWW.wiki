@@ -151,6 +151,7 @@ For
 
 ## Generate queries for identifier processing and missing foreign key for the list of table concerned
 
+Sql must be adapted to your default value
 ```
 SELECT string_agg(sql, E'\n\n')
 FROM (
