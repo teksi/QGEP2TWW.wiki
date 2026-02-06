@@ -2,6 +2,12 @@
 
 ## Migrate identifier
 
+Must be applied to all table with an identifier
+```
+update tww.wastewater_structure as tww set tww.identifier=qgep.identifier from qgep.wastewater_structure where tww.identifier = qgep.identifier
+
+```
+
 
 ## Detect custom columns
 
