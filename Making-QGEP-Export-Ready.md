@@ -99,7 +99,7 @@ set fk_dataowner= 'XXXXXXXXXX'
 where fk_dataowneris null;
 ```
 
-## Check and fill missing `fk_provider`
+G## Check and fill missing `fk_provider`
 
 ```
 select obj_id, fk_provider
@@ -115,7 +115,11 @@ set fk_provider= 'XXXXXXXXXX'
 where fk_provider is null;
 ```
 
-Generate queries for the list of table concerned
+## Generate queries for the list of table concerned
+
+Generic query
+
+
 
 ```
 SELECT string_agg(sql, E'\n\n')
