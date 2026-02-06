@@ -288,7 +288,7 @@ See an example of sql script to generate the queries for each table below.
 
 ### Check and fill missing foreign keys`fk_owner`
 
-```
+```sql
 select obj_id, fk_owner 
 from qgep_od.wastewater_structure 
 where fk_owner is null;
@@ -296,7 +296,7 @@ where fk_owner is null;
 
 Fill missing `fk_owner`
 
-```
+```sql
 update qgep_od.wastewater_structure 
 set fk_owner = 'XXXXXXXXXX'
 where fk_owner is null;
@@ -304,7 +304,7 @@ where fk_owner is null;
 
 ### Check and fill missing `fk_dataowner`
 
-```
+```sql
 select obj_id, fk_dataowner
 from qgep_od.wastewater_structure 
 where fk_owner is null;
@@ -312,7 +312,7 @@ where fk_owner is null;
 
 Fill missing `fk_dataowner`
 
-```
+```sql
 update qgep_od.wastewater_structure 
 set fk_dataowner= 'XXXXXXXXXX'
 where fk_dataowneris null;
@@ -320,7 +320,7 @@ where fk_dataowneris null;
 
 ### Check and fill missing `fk_provider`
 
-```
+```sql
 select obj_id, fk_provider
 from qgep_od.wastewater_structure 
 where fk_provider is null;
@@ -328,7 +328,7 @@ where fk_provider is null;
 
 Fill missing `fk_provider`
 
-```
+```sql
 update qgep_od.wastewater_structure 
 set fk_provider= 'XXXXXXXXXX'
 where fk_provider is null;
@@ -365,7 +365,7 @@ For
 ## Generate queries for identifier processing and missing foreign key for the list of table concerned
 
 Sql must be adapted to your default value
-```
+```sql
 SELECT string_agg(sql, E'\n\n')
 FROM (
 SELECT format($sql$
@@ -432,13 +432,13 @@ ORDER BY table_name) s;
 
 ## Check `year_of_construction ``
 
-```
+```sql
 select year_of_construction 
 from qgep_od.wastewater_structure 
 where year_of_construction < 1900;
 ```
 
-```
+```sql
 update qgep_od.wastewater_structure 
 set year_of_construction = NULL
 where year_of_construction < 1900
@@ -446,13 +446,13 @@ where year_of_construction < 1900
 
 ## Remark with special caracters
 
-```
+```sql
 select remark, regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
 from qgep_od.wastewater_structure 
 WHERE remark~ E'[\\r\\n]';
 ```
 
-```
+```sql
 UPDATE qgep_od.wastewater_structure
 set remark = regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
 WHERE remark ~ E'[\\r\\n]';
@@ -460,13 +460,13 @@ WHERE remark ~ E'[\\r\\n]';
 
 ## Duplicate vertices
 
-```
+```sql
 Select obj_id 
 FROM qgep_od.reach
 WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
 ```
 
-```
+```sql
 UPDATE qgep_od.reach
 SET progression_geometry = ST_RemoveRepeatedPoints(progression_geometry)
 WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
@@ -474,7 +474,7 @@ WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
 
 Remaining duplicate vertices to be corrected manually
 
-```
+```sql
 select obj_id, st_astext(progression_geometry)
 from qgep_od.reach
 WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(st_force2D(progression_geometry)));
