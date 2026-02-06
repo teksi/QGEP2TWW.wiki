@@ -216,4 +216,55 @@ WHERE table_schema = 'qgep_od'
 ORDER BY table_name) s;
 
 ```
+
+## Check `year_of_construction ``
+
+```
+select year_of_construction 
+from qgep_od.wastewater_structure 
+where year_of_construction < 1900;
+```
+
+```
+update qgep_od.wastewater_structure 
+set year_of_construction = NULL
+where year_of_construction < 1900
+```
+
+## Remark with special caracters
+
+```
+select remark, regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
+from qgep_od.wastewater_structure 
+WHERE remark~ E'[\\r\\n]';
+```
+
+```
+UPDATE qgep_od.wastewater_structure
+set remark = regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
+WHERE remark ~ E'[\\r\\n]';
+```
+
+## Duplicate vertices
+
+```
+Select obj_id 
+FROM qgep_od.reach
+WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
+```
+
+```
+UPDATE qgep_od.reach
+SET progression_geometry = ST_RemoveRepeatedPoints(progression_geometry)
+WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
+```
+
+Remaining duplicate vertices to be corrected manually
+
+```
+select obj_id, st_astext(progression_geometry)
+from qgep_od.reach
+WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(st_force2D(progression_geometry)));
+```
+
 TODO : Add other steps as well.
