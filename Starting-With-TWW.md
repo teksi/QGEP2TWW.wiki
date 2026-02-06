@@ -4,6 +4,8 @@
 
 * QGIS via osgeo4w
 * PostgreSQL
+<img width="415" height="325" alt="image" src="https://github.com/user-attachments/assets/881d683c-ecee-4012-9046-ef7a68daef88" />
+
 * PostGIS
 
 ## Search for TMMT plugin 
