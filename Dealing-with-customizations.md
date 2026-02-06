@@ -2,7 +2,7 @@
 
 ## Migrate identifier
 
-Generate queries (Work In Progress)
+Generate queries (**Work In Progress**)
 
 ```
 SELECT string_agg(sql, E'\n\n')
@@ -67,7 +67,7 @@ ORDER BY table_name) s;
 
 ## Detect custom columns
 
-Detect custom columns and generate a migration queries (create and fill custom columns) (Work in progress)
+Detect custom columns and generate a migration queries (create and fill custom columns) (**Work in progress**)
 
 ```
 SELECT table_name, column_name,     data_type,
