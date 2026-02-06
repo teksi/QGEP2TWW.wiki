@@ -31,10 +31,17 @@ Then from QGIS plugin manager, install from Zip
 <img width="633" height="482" alt="image" src="https://github.com/user-attachments/assets/a8947ab8-3a28-453a-91ec-61d5d341e305" />
 
 Note: 
-the name oqtopus.zip is maybe confusing, an issue has been raised here :
+the name oqtopus.plugin.zip is maybe confusing, an issue has been raised here :
 https://github.com/opengisch/oqtopus/issues/126
 
+
+Note:
+wastewater plugin requires networkx as qgep did, if it is not installed, the error message will pop up
+
+<img width="677" height="548" alt="image" src="https://github.com/user-attachments/assets/d21443b6-c7dd-4381-894c-99ec85621286" />
+
 In the admin of the plugin, check admin mode
+
 
 When ready, open the QGIS wasterwater.qgs project and you should be ready to import data and start editing
 
