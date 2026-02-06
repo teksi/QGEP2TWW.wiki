@@ -1,7 +1,8 @@
 # Dealing with customizations
 
 * Step 1: Migrate customization
-* Step 2: Restore identifiers with initial values
+* Step 2: Detect and migrate custom value lists
+* Step 3: Restore identifiers with initial values
 
 ## Detect and migrate custom columns
 
