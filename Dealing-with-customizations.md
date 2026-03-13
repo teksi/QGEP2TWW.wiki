@@ -40,7 +40,7 @@ pum ^
 ## Detect and migrate custom value lists.
 If you have added a new value in a qgep list, you must have assigned a corresponding `vsacode` beside the new `code`. The entities should have been migrated with the value corresponding to the `vsacode`.
 
-In order to migrate you customisation you must:
+In order to migrate your customisations you must:
 
 * Detect the modified value lists
 * Migrate the modified values in tww value lists
