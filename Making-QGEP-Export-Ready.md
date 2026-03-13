@@ -519,11 +519,11 @@ WHERE dimension2 > 4000;
 ```
 
 ## Remark with special caracters
-
+Specificaly remark longer than 80 must be manually corrected
 ```sql
 select remark, regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
 from qgep_od.wastewater_structure 
-WHERE remark~ E'[\\r\\n]';
+WHERE remark~ E'[\\r\\n]' and length(regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')) >80;
 
 SELECT
   remark,
@@ -543,12 +543,6 @@ WHERE remark ~ E'[\\r\\n]';
 ```
 
 ## Duplicate vertices
-
-```sql
-UPDATE qgep_od.reach
-SET progression_geometry = ST_RemoveRepeatedPoints(progression_geometry)
-WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(progression_geometry));
-```
 
 ```sql
 UPDATE qgep_od.reach
