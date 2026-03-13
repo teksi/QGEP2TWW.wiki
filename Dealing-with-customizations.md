@@ -6,9 +6,8 @@
 
 ## Detect and migrate custom columns
 
+### Detect custom columns with SQL
 Detects custom columns (if they are named `usr_` and generates migration queries (create and fill custom columns) (**Work in progress**).
-
-Alternatively, PUM library can be used to list the customisation of QGEP database.
 
 ```
 SELECT table_name, column_name,     data_type,
@@ -22,6 +21,22 @@ WHERE table_schema = 'qgep_od'
 ORDER BY table_name, column_name;
 
 ```
+
+### Detects changes with PUM library
+Alternatively, PUM library can be used to list the customisation of QGEP database
+
+```
+pum ^
+-p "postgresql://postgres:postgres@localhost/qgep_custom" check "postgresql://postgres:postgres@localhost/qgep_163"  ^
+--exclude-schema qgep_vl ^
+--exclude-schema qgep_ig ^
+--exclude-schema public ^
+--exclude-schema qgep_sys ^
+--ignore views constraints triggers sequences indexes functions rules ^
+ --format html  --output_file C:\Temp\comparison_report.html
+```
+
+
 ## Detect and migrate custom value lists.
 If you have added a new value in a qgep list, you must have assigned a corresponding `vsacode` beside the new `code`. The entities should have been migrated with the value corresponding to the `vsacode`.
 
