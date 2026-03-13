@@ -461,23 +461,23 @@ WHERE remark ~ E'[\\r\\n]';
 ## Duplicate vertices
 
 ```sql
-Select obj_id 
-FROM qgep_od.reach
-WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
+UPDATE qgep_od.reach
+SET progression_geometry = ST_RemoveRepeatedPoints(progression_geometry)
+WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(progression_geometry));
 ```
 
 ```sql
 UPDATE qgep_od.reach
 SET progression_geometry = ST_RemoveRepeatedPoints(progression_geometry)
-WHERE ST_NPoints(geom) <> ST_NPoints(ST_RemoveRepeatedPoints(geom));
+WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(progression_geometry));
 ```
 
 Remaining duplicate vertices to be corrected manually
 
 ```sql
-select obj_id, st_astext(progression_geometry)
-from qgep_od.reach
-WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(st_force2D(progression_geometry)));
+SELECT obj_id, ST_AsText(progression_geometry)
+FROM qgep_od.reach
+WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(ST_Force2D(progression_geometry)));
 ```
 
 TODO : Add other steps as well.
