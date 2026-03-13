@@ -25,6 +25,8 @@ ORDER BY table_name, column_name;
 ### Detects changes with PUM library
 Alternatively, PUM library can be used to list the customisation of QGEP database
 
+https://github.com/opengisch/pum/blob/main/docs/docs/tools/checker.md
+
 ```
 pum ^
 -p "postgresql://postgres:postgres@localhost/qgep_custom" check "postgresql://postgres:postgres@localhost/qgep_163"  ^
