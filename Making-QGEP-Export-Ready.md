@@ -524,11 +524,21 @@ WHERE dimension2 > 4000;
 select remark, regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
 from qgep_od.wastewater_structure 
 WHERE remark~ E'[\\r\\n]';
+
+SELECT
+  remark,
+  regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
+FROM qgep_od.wastewater_networkelement
+WHERE remark ~ E'[\\r\\n]';
 ```
 
 ```sql
 UPDATE qgep_od.wastewater_structure
 set remark = regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
+WHERE remark ~ E'[\\r\\n]';
+
+UPDATE qgep_od.wastewater_networkelement
+SET remark = regexp_replace(remark, E'[\\r\\n]+', '; ', 'g')
 WHERE remark ~ E'[\\r\\n]';
 ```
 
