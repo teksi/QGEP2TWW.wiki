@@ -427,7 +427,54 @@ WHERE table_schema = 'qgep_od'
       'zone'
   )
 ORDER BY table_name) s;
+```
 
+## Link cover to nearest wastewater_structure
+
+**Use the tolerance adapted to your data**
+
+```sql
+SELECT
+  c.obj_id AS cover_id,
+  w_match.obj_id AS wastewater_structure_id,
+  w_match.dist_m AS distance_m
+FROM qgep_od.vw_cover c
+LEFT JOIN LATERAL (
+  SELECT
+    w.obj_id,
+    ST_Distance(c.situation_geometry, w.situation_geometry) AS dist_m
+  FROM qgep_od.vw_qgep_wastewater_structure w
+  WHERE ST_DWithin(c.situation_geometry, w.situation_geometry, 0.1)
+  ORDER BY c.situation_geometry <-> w.situation_geometry
+  LIMIT 1
+) AS w_match ON TRUE
+WHERE
+  c.fk_wastewater_structure IS NULL
+  AND w_match.obj_id IS NOT NULL
+ORDER BY distance_m;
+```
+
+```sql
+WITH matches AS (
+  SELECT
+    c.obj_id AS cover_id,
+    w_match.obj_id AS ws_id
+  FROM qgep_od.vw_cover c
+  LEFT JOIN LATERAL (
+    SELECT w.obj_id
+    FROM qgep_od.vw_qgep_wastewater_structure w
+    WHERE ST_DWithin(c.situation_geometry, w.situation_geometry, 0.1)
+    ORDER BY c.situation_geometry <-> w.situation_geometry
+    LIMIT 1
+  ) AS w_match ON TRUE
+  WHERE
+    c.fk_wastewater_structure IS NULL
+    AND w_match.obj_id IS NOT NULL
+)
+UPDATE qgep_od.vw_cover AS c
+SET fk_wastewater_structure = m.ws_id
+FROM matches AS m
+WHERE c.obj_id = m.cover_id;
 ```
 
 ## Check `year_of_construction`
