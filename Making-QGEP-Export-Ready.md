@@ -627,4 +627,18 @@ FROM cleaned c
 WHERE r.obj_id = c.obj_id;
 ```
 
+## Delete reach points not used in reach
+
+```sql
+DELETE
+FROM qgep_od.reach_point rp
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM qgep_od.vw_qgep_reach r
+    WHERE r.rp_to_identifier = rp.obj_id
+       OR r.rp_from_identifier = rp.obj_id
+);
+```
+
+
 TODO : Add other steps as well.
