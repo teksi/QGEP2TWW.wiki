@@ -430,7 +430,7 @@ ORDER BY table_name) s;
 
 ```
 
-## Check `year_of_construction ``
+## Check `year_of_construction`
 
 ```sql
 SELECT year_of_construction
@@ -445,6 +445,30 @@ UPDATE qgep_od.wastewater_structure
 SET year_of_construction = NULL
 WHERE year_of_construction < 1800
 OR year_of_construction > extract(year FROM now());
+```
+
+## Check `dimension1` and `dimension2`
+
+```sql
+SELECT dimension1
+FROM qgep_od.manhole
+WHERE dimension1 > 4000
+ORDER BY 1;
+
+SELECT dimension2
+FROM qgep_od.manhole
+WHERE dimension2 > 4000
+ORDER BY 1;
+```
+
+```sql
+UPDATE qgep_od.manhole
+SET dimension1 = NULL
+WHERE dimension1 > 4000;
+
+UPDATE qgep_od.manhole
+SET dimension2 = NULL
+WHERE dimension2 > 4000;
 ```
 
 ## Remark with special caracters
