@@ -564,4 +564,67 @@ FROM qgep_od.reach
 WHERE ST_NPoints(progression_geometry) <> ST_NPoints(ST_RemoveRepeatedPoints(ST_Force2D(progression_geometry)));
 ```
 
+Or execute this query **with caution**, to clean geometries by removing XY duplicate vertices, keeping the one with valid altitude when one Z is null and the other isn't.
+
+```sql
+WITH candidates AS (
+  SELECT r.obj_id
+  FROM qgep_od.reach r
+  CROSS JOIN LATERAL (
+    SELECT
+      ST_X(ST_PointN(ST_CurveToLine(r.progression_geometry), i)) AS x,
+      ST_Y(ST_PointN(ST_CurveToLine(r.progression_geometry), i)) AS y
+    FROM generate_series(1, ST_NPoints(ST_CurveToLine(r.progression_geometry))) AS i
+  ) p
+  GROUP BY r.obj_id
+  HAVING COUNT(*) <> COUNT(DISTINCT (x, y))
+),
+cleaned AS (
+  WITH pts AS (
+    SELECT
+      r.obj_id,
+      i,
+      ST_PointN(ST_CurveToLine(r.progression_geometry), i) AS pt,
+      ROW_NUMBER() OVER (
+        PARTITION BY r.obj_id,
+                     ST_X(ST_PointN(ST_CurveToLine(r.progression_geometry), i)),
+                     ST_Y(ST_PointN(ST_CurveToLine(r.progression_geometry), i))
+        ORDER BY
+          CASE
+            WHEN ST_Z(ST_PointN(ST_CurveToLine(r.progression_geometry), i)) IS NULL
+              OR ST_Z(ST_PointN(ST_CurveToLine(r.progression_geometry), i)) = 0
+            THEN 1 ELSE 0
+          END,
+          ST_Z(ST_PointN(ST_CurveToLine(r.progression_geometry), i)) DESC NULLS LAST,
+          i
+      ) AS keep_rank
+    FROM qgep_od.reach r
+    JOIN candidates c ON c.obj_id = r.obj_id
+    CROSS JOIN LATERAL generate_series(
+      1, ST_NPoints(ST_CurveToLine(r.progression_geometry))
+    ) AS i
+  )
+  SELECT
+    obj_id,
+    ST_SetSRID(
+      ST_ForceCurve(
+        ST_LineToCurve(
+          ST_MakeLine(pt ORDER BY i)
+        )
+      ),
+      (SELECT ST_SRID(progression_geometry)
+       FROM qgep_od.reach
+       WHERE obj_id = pts.obj_id
+       LIMIT 1)
+    ) AS newgeom
+  FROM pts
+  WHERE keep_rank = 1
+  GROUP BY obj_id
+)
+UPDATE qgep_od.reach r
+SET progression_geometry = c.newgeom
+FROM cleaned c
+WHERE r.obj_id = c.obj_id;
+```
+
 TODO : Add other steps as well.
