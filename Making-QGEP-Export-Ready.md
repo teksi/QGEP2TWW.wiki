@@ -433,15 +433,18 @@ ORDER BY table_name) s;
 ## Check `year_of_construction ``
 
 ```sql
-select year_of_construction 
-from qgep_od.wastewater_structure 
-where year_of_construction < 1900;
+SELECT year_of_construction
+FROM qgep_od.wastewater_structure
+WHERE year_of_construction < 1800
+OR year_of_construction > extract(year FROM now())
+ORDER BY 1;
 ```
 
 ```sql
-update qgep_od.wastewater_structure 
-set year_of_construction = NULL
-where year_of_construction < 1900
+UPDATE qgep_od.wastewater_structure
+SET year_of_construction = NULL
+WHERE year_of_construction < 1800
+OR year_of_construction > extract(year FROM now());
 ```
 
 ## Remark with special caracters
