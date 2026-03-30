@@ -15,7 +15,7 @@ Before, you try converting your data to 2020.1, make sure to run at least one ch
 
 There could be many iterations of the same errors, a simple way to look at these is to open the csv file in Excel or and filter through the error numbers. Two digits errors in the `_fp_err.csv` are **INTERLIS errors that you should aim to fix quickly**.
 
-<img width="1920" height="1200" alt="grafik" src="https://github.com/user-attachments/assets/d85bedd5-c87e-4cd4-a654-761dd6bfd3f5" />
+<img width="1920" alt="grafik" src="https://github.com/user-attachments/assets/d85bedd5-c87e-4cd4-a654-761dd6bfd3f5" />
 
 
 Make sure to script as much as possible the alteration you do so you don't start everything by hand when you do the "real" migration.
