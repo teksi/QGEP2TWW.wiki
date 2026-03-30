@@ -4,7 +4,7 @@
 
 Vous pouvez aussi créer une version Française des données avec l’option `languageconversion = true` (page 11 de la documentation de CHECKVSA). Avec ça vous recevez une version française de la VSA-SDEE(-Mini), et vous pouvez faire une deuxième upload de cette traduction et vous recevez les fichiers log en Français.
 
-<img height="433" alt="grafik" src="https://github.com/user-attachments/assets/0c2a3063-6a21-46b8-b4fe-f6b473a74233" />
+<img width="774" alt="grafik" src="https://github.com/user-attachments/assets/0c2a3063-6a21-46b8-b4fe-f6b473a74233" />
 
 
 ## Garbage in, garbage out
