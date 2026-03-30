@@ -12,7 +12,13 @@ There could be many iterations of the same errors, a simple way to look at these
 
 Make sure to script as much as possible the alteration you do so you don't start everything by hand when you do the "real" migration.
 
-To go through the errors, a specific plugin called [QGIS XTF log checker](https://plugins.qgis.org/plugins/xtflog_checker/) is available on the QGIS store, see here ([on how to use it](https://github.com/GeoWerkstatt/qgis-xtf-log-checker?tab=readme-ov-file#how-to-use)) .
+To go through the errors, a specific plugin called [QGIS XTF log checker](https://plugins.qgis.org/plugins/xtflog_checker/) is available on the QGIS store,
+
+<img width="1286" height="772" alt="image" src="https://github.com/user-attachments/assets/521184ff-f90b-45a6-a9e0-9dcb8be76fba" />
+
+ see here ([on how to use it](https://github.com/GeoWerkstatt/qgis-xtf-log-checker?tab=readme-ov-file#how-to-use)). It allows you to quickly filter thru the erros as they are displayed at the coordinate of the related object.
+
+![QGIS XTF Log Checker plugin](https://github.com/geowerkstatt/qgis-xtf-log-checker/blob/main/screenshots/xtflogchecker_igcheck_errors.png) 
 
 ## Let's convert
 
@@ -37,4 +43,4 @@ TODO : Include slide content from Atelier National Chaux-de-fonds
 
 TODO : Document XTF log checker
 
-<img width="1286" height="772" alt="image" src="https://github.com/user-attachments/assets/521184ff-f90b-45a6-a9e0-9dcb8be76fba" />
+
