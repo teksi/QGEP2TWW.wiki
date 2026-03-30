@@ -39,8 +39,8 @@ After a few minutes (mainly depending on how big your dataset is), you should ge
 
 
 
-TODO : Include slide content from Atelier National Chaux-de-fonds
+TODO : Include slide content from Atelier National Chaux-de-fonds: https://www.teksi.ch/wp-content/uploads/A_Workshop_Migration-final.pdf
 
-TODO : Document XTF log checker
+DONE: Document XTF log checker
 
 
