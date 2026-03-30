@@ -4,7 +4,7 @@
 
 Vous pouvez aussi créer une version Française des données avec l’option `languageconversion = true` (page 11 de la documentation de CHECKVSA). Avec ça vous recevez une version française de la VSA-SDEE(-Mini), et vous pouvez faire une deuxième upload de cette traduction et vous recevez les fichiers log en Français.
 
-<img width="1307" height="433" alt="grafik" src="https://github.com/user-attachments/assets/0c2a3063-6a21-46b8-b4fe-f6b473a74233" />
+<img height="433" alt="grafik" src="https://github.com/user-attachments/assets/0c2a3063-6a21-46b8-b4fe-f6b473a74233" />
 
 
 ## Garbage in, garbage out
@@ -15,9 +15,12 @@ Before, you try converting your data to 2020.1, make sure to run at least one ch
 
 There could be many iterations of the same errors, a simple way to look at these is to open the csv file in Excel or and filter through the error numbers. Two digits errors in the `_fp_err.csv` are **INTERLIS errors that you should aim to fix quickly**.
 
+<img width="1920" height="1200" alt="grafik" src="https://github.com/user-attachments/assets/d85bedd5-c87e-4cd4-a654-761dd6bfd3f5" />
+
+
 Make sure to script as much as possible the alteration you do so you don't start everything by hand when you do the "real" migration.
 
-To go through the errors, a specific plugin called [QGIS XTF log checker](https://plugins.qgis.org/plugins/xtflog_checker/) is available on the QGIS store,
+To go through the errors, a **specific plugin called [QGIS XTF log checker](https://plugins.qgis.org/plugins/xtflog_checker/)** is available on the QGIS store,
 
 <img width="1286" alt="image" src="https://github.com/user-attachments/assets/521184ff-f90b-45a6-a9e0-9dcb8be76fba" />
 
