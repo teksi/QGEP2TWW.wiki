@@ -286,6 +286,21 @@ When you create an interlis export from QGIS, messages are loggued in QGIS. They
 
 See an example of sql script to generate the queries for each table below.
 
+### Check and fill missing foreign keys `fk_owner`
+
+```sql
+UPDATE qgep_od.connection_object
+SET fk_operator = '00000000OG000000'
+WHERE fk_operator IS NULL;
+
+UPDATE qgep_od.measuring_point
+SET fk_operator = '00000000OG000000'
+WHERE fk_operator IS NULL;
+
+UPDATE qgep_od.wastewater_structure
+SET fk_operator = '00000000OG000000'
+WHERE fk_operator IS NULL;
+```
 ### Check and fill missing foreign keys`fk_owner`
 
 ```sql
