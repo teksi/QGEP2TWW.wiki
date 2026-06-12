@@ -2,10 +2,13 @@
 
 ## Convert from German to French
 
-Vous pouvez aussi créer une version Française des données avec l’option `languageconversion = true` (page 11 de la documentation de CHECKVSA). Avec ça vous recevez une version française de la VSA-SDEE(-Mini), et vous pouvez faire une deuxième upload de cette traduction et vous recevez les fichiers log en Français.
+You can also create a french version of the data using the `languageconversion = true` option (page 11 of the CHECKVSA documentation).
 
 <img width="774" alt="grafik" src="https://github.com/user-attachments/assets/0c2a3063-6a21-46b8-b4fe-f6b473a74233" />
 
+With this, you will receive a french version of the VSA-SDEE(-Mini), and you can upload this translation a second time to receive the log files in French.
+
+The file to upload is `lconvfr\qgep-export_DSS_2015_LV95.xtf`
 
 ## Garbage in, garbage out
 
