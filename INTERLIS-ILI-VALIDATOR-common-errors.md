@@ -16,11 +16,19 @@ Fix identifier to a standard and valid OID (16 char)
 
 UML Diagramm VSA-DSS 2015
 
-to add
+<img width="458" height="577" alt="grafik" src="https://github.com/user-attachments/assets/96dcc3f4-ac4b-49a1-8b82-3e619f093c1e" />
+
+In 2015 ``Abwasserreinigungsanlage`` (english waste_water_treatment_plant) has been a subclass of ``Organisation``. ``ARABauwerk ``did not have a reference to ``Abwasserreinigungsanlage``.
+
 
 UML Diagramm VSA-DSS 2020.1
 <img width="498" height="403" alt="grafik" src="https://github.com/user-attachments/assets/ee42baed-07fb-4161-827b-279dac20f3c4" />
 
-ARABauwerk has to be linked to Abwasserreinigungsanlage (AbwasserreinigungsanlageRef is missing). In the Transformation 2015-> 2020 / 2020.1 this relation is not created automatically.
+In Release 2020, ``ARABauwerk`` has to be linked to ``Abwasserreinigungsanlage`` (``AbwasserreinigungsanlageRef`` is missing). In the Transformation 2015-> 2020 / 2020.1 this relation is not created automatically.
 
-So you have to manually add it in your converted xtf file.
+So you have to do two things:
+a) Create ``Abwasserreinigungsanlage`` also in QGEP (as a subclass of ``Organisation``) - best only as a minimal dataset with Identifier and Obj_ID
+b) Add ``ARABauwerk.AbwasserbauwerkRef`` manually into the converted xtf
+
+<AbwasserbauwerkRef Ref REF="ch080qwzTP000007"></AbwasserbauwerkRef>
+
