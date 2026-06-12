@@ -288,13 +288,12 @@ SELECT ws.obj_id
 
 ## Check and fill missing foreign keys
 
-When you create an interlis export from QGIS, messages are loggued in QGIS. They count the number of entities missing `fk_owner`, `fk_dataowner`, `fk_provider`.
+When you create an interlis export from QGIS, messages are loggued in QGIS. They count the number of entities missing `fk_owner`, `fk_dataowner`, `fk_provider` and `fk_operator`.
 
-See an example of sql script to generate the queries for each table below.
-
-### Check and fill missing foreign keys `fk_owner`
-
+### Fk_operator
 ```sql
+
+-- Operators
 UPDATE qgep_od.connection_object
 SET fk_operator = '00000000OG000000'
 WHERE fk_operator IS NULL;
@@ -306,7 +305,10 @@ WHERE fk_operator IS NULL;
 UPDATE qgep_od.wastewater_structure
 SET fk_operator = '00000000OG000000'
 WHERE fk_operator IS NULL;
+
 ```
+See an example of sql script to **generate** the queries for each table below.
+
 ### Check and fill missing foreign keys`fk_owner`
 
 ```sql
