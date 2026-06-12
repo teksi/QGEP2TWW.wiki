@@ -13,3 +13,14 @@ Fix identifier to a standard and valid OID (16 char)
 - [ ] Error: line 1656: DSS_2020_1_LV95.Siedlungsentwaesserung.Deckel: tid ch176dc9CO022162: wrong class DSS_2020_1_LV95.Siedlungsentwaesserung.Abwasserknoten of target object ch176dc9WN022302 for role DSS_2020_1_LV95.Siedlungsentwaesserung.BauwerksTeil_AbwasserbauwerkAssoc.AbwasserbauwerkRef.
 
 - [ ] Error: line 563148: DSS_2020_1_LV95.Siedlungsentwaesserung.ARABauwerk: tid ch2003p6WS018769: AbwasserreinigungsanlageRef should associate 1 to 1 target objects (instead of 0)
+
+UML Diagramm VSA-DSS 2015
+
+to add
+
+UML Diagramm VSA-DSS 2020.1
+<img width="498" height="403" alt="grafik" src="https://github.com/user-attachments/assets/ee42baed-07fb-4161-827b-279dac20f3c4" />
+
+ARABauwerk has to be linked to Abwasserreinigungsanlage (AbwasserreinigungsanlageRef is missing). In the Transformation 2015-> 2020 / 2020.1 this relation is not created automatically.
+
+So you have to manually add it in your converted xtf file.
