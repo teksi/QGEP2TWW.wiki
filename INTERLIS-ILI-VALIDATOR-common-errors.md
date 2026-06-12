@@ -1,6 +1,6 @@
 - [x] Error: line 709: DSS_2020_1_LV95.Siedlungsentwaesserung.Normschacht: tid 1404b: value <1404b> is not a valid OID
     
-Fix identifier
+Fix identifier to a standard and valid OID (16 char)
 
 
 - [ ] Error: line 553: DSS_2020_1_LV95.Siedlungsentwaesserung.Normschacht: tid ch176dc9WN022304: OID ch176dc9WN022304 of object DSS_2020_1_LV95.Siedlungsentwaesserung.Normschacht already exists in DSS_2020_1_LV95.Siedlungsentwaesserung.Abwasserknoten.
