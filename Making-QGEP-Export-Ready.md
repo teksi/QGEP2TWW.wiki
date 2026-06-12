@@ -1,7 +1,7 @@
 # QGEP INTERLIS Export
 
 [Here you can find the QGEP INTERLIS Export / Import Documentation]
-(https://github.com/QGEP/docs/blob/master/en/admin-guide/interlis-io/index.rst](https://qgep.github.io/docs/fr/admin-guide/interlis-io/index.html). It gives you a basic overview of the functionality and the logs generated during the process.
+(https://qgep.github.io/docs/fr/admin-guide/interlis-io/index.html). It gives you a basic overview of the functionality and the logs generated during the process.
 
 Depending on your situation and status of your data set, you will first have to invest some time and prepare your data first - see the next chapter for details.
 
