@@ -9,6 +9,12 @@ This is the hardest / most complex step! Courage!
 SELECT qgep_sys.drop_symbology_triggers() ;
 ```
 
+## Check for QGEP original datamodel changes
+If you changed some parameters of the original model, you can get errors at the export.
+* Length of the text / string attributes > restore to the original length
+
+You can use PUM for that: [Detect QGEP changes](https://github.com/teksi/QGEP2TWW/wiki/Dealing-with-customizations#detects-changes-with-pum-library)
+
 ## Filling organization subclasses
 
 For each item in qgep_od.organisation, there should be the same `obj_id` in either `Municipality`, `Private `or `Wastewater_association`
