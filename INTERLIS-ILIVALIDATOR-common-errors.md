@@ -38,12 +38,14 @@ UML Diagramm VSA-DSS 2020.1 .
 In Release 2020, ``ARABauwerk`` has to be linked to ``Abwasserreinigungsanlage`` (``AbwasserreinigungsanlageRef`` is missing). In the Transformation 2015-> 2020 / 2020.1 this relation is not created automatically.
 
 So you have to do two things:
+
 a) Create ``Abwasserreinigungsanlage`` also in QGEP (as a subclass of ``Organisation``) - best only as a minimal dataset with Identifier and Obj_ID
 b) Add the attribute ``ARABauwerk.AbwasserbauwerkRef`` manually into the converted xtf - class ARABauwerk
 
 <AbwasserbauwerkRef REF="ch080qwzTP000007"></AbwasserbauwerkRef>
 
 Alternative: 
+
 a) Create ``Abwasserreinigungsanlage`` in TWW
 b) Add the attribute ``ARABauwerk.AbwasserbauwerkRef`` manually into the converted xtf - class ARABauwerk
 d) Import the xtf into TWW
