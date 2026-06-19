@@ -301,15 +301,15 @@ When you create an interlis export from QGIS, messages are loggued in QGIS. They
 
 -- Operators
 UPDATE qgep_od.connection_object
-SET fk_operator = '00000000OG000000'
+SET fk_operator = 'chXXXXXXXXXXXXXX'
 WHERE fk_operator IS NULL;
 
 UPDATE qgep_od.measuring_point
-SET fk_operator = '00000000OG000000'
+SET fk_operator = 'chXXXXXXXXXXXXXX'
 WHERE fk_operator IS NULL;
 
 UPDATE qgep_od.wastewater_structure
-SET fk_operator = '00000000OG000000'
+SET fk_operator = 'chXXXXXXXXXXXXXX'
 WHERE fk_operator IS NULL;
 
 ```
@@ -327,7 +327,7 @@ Fill missing `fk_owner`
 
 ```sql
 update qgep_od.wastewater_structure 
-set fk_owner = 'XXXXXXXXXX'
+set fk_owner = 'chXXXXXXXXXXXXXX'
 where fk_owner is null;
 ```
 
@@ -343,7 +343,7 @@ Fill missing `fk_dataowner`
 
 ```sql
 update qgep_od.wastewater_structure 
-set fk_dataowner= 'XXXXXXXXXX'
+set fk_dataowner= 'chXXXXXXXXXXXXXX'
 where fk_dataowneris null;
 ```
 
@@ -359,7 +359,7 @@ Fill missing `fk_provider`
 
 ```sql
 update qgep_od.wastewater_structure 
-set fk_provider= 'XXXXXXXXXX'
+set fk_provider= 'chXXXXXXXXXXXXXX'
 where fk_provider is null;
 ```
 
