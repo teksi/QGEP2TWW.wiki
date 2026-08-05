@@ -1,5 +1,9 @@
-## Import of organizations
+## Import organizations
 
+Organisations are now centralized and can be downloaded here :
+https://www.vsa.ch/models/?dir=organisation
+
+https://www.vsa.ch/models/organisation/vsa_organisationen_2020_1.xtf
 
 <img width="719" height="527" alt="image" src="https://github.com/user-attachments/assets/e4dc25ec-4fc1-415c-8b45-e9ad1a083297" />
 
