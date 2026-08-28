@@ -32,7 +32,7 @@ ALTER TABLE qgep_od.wastewater_structure ALTER COLUMN remark TYPE varchar(255);
 ### Detect custom columns with SQL
 Detects custom columns (if they are named `usr_` and generates migration queries (create and fill custom columns) (**Work in progress**).
 
-```
+```sql
 SELECT table_name, column_name,     data_type,
     udt_name AS pg_type,
     is_nullable,
@@ -42,7 +42,6 @@ FROM information_schema.columns
 WHERE table_schema = 'qgep_od'
   AND column_name LIKE 'usr\_%' ESCAPE '\' and table_name not like 'vw_%'
 ORDER BY table_name, column_name;
-
 ```
 
 ### Detects changes with PUM library
@@ -76,7 +75,7 @@ In order to migrate your customisations you must:
 
 /!\ There are many false positive, value which have changed their names between QGEP and TWW. 
 
-```
+```sql
 drop function if exists diff_entities_between_schemas;
 CREATE OR REPLACE FUNCTION diff_entities_between_schemas(
     schema1 text,
@@ -138,7 +137,7 @@ select diff_entities_between_schemas('qgep_vl', 'tww_vl')
 
 Generate queries (**Work In Progress**)
 
-```
+```sql
 SELECT string_agg(sql, E'\n\n')
 FROM (
 SELECT format($sql$
@@ -195,5 +194,4 @@ WHERE table_schema = 'tww_od'
       'zone'
   )
 ORDER BY table_name) s;
-
 ```
