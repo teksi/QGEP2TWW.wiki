@@ -4,6 +4,29 @@
 * Step 2: Detect and migrate custom value lists
 * Step 3: Restore identifiers with initial values
 
+## Some customization examples
+
+```sql
+-- Custom attributes
+ALTER TABLE qgep_od.manhole ADD COLUMN IF NOT EXISTS usr_orientation numeric;
+
+-- Custom values in values lists (rename existing and add new value)
+UPDATE qgep_vl.wastewater_structure_structure_condition SET value_fr = 'Z0_ne_fonctionne_plus' WHERE code = 3363;
+INSERT INTO qgep_vl.manhole_function (code, vsacode, value_fr, active) VALUES (10001, 10001, 'chambre_mixte', true);
+
+-- Custom values list
+ALTER TABLE qgep_od.manhole ADD COLUMN IF NOT EXISTS usr_screen_shape int4;
+DROP TABLE IF EXISTS qgep_vl.usr_screen_shape;
+CREATE TABLE qgep_vl.usr_screen_shape (CONSTRAINT pkey_qgep_vl_usr_screen_shape_code PRIMARY KEY (code)) INHERITS (qgep_sys.value_list_base);
+INSERT INTO qgep_vl.usr_screen_shape (code, vsacode, value_en, value_fr, active) VALUES
+     (10001, 10001, 'rectangular', 'rectangulaire', true),
+     (10002, 10002, 'square', 'carre', true),
+     (10003, 10003, 'round', 'rond', true);
+
+-- Change column size
+ALTER TABLE qgep_od.wastewater_structure ALTER COLUMN remark TYPE varchar(255);
+```
+
 ## Detect and migrate custom columns
 
 ### Detect custom columns with SQL
